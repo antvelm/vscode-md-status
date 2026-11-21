@@ -6,7 +6,9 @@
   `reference` profile (status `explainer`), for background pages that explain the concepts behind
   a spec and decide nothing.
 - README and the agent skill describe `mockups/`: HTML pages for people, kept out of record
-  folders, each with a companion `.md` (same number and name) that carries the status.
+  folders, each with a companion `.md` (same name, the page adds `_Visual`) that carries the status.
+- The agent skill names records by ID: tasks `<PREFIX>-<n>_<Title>.md`, decisions
+  `<PREFIX>-OD-<n>_<Title>.md`, specs and theory pages `NN_<Title>.md` (was `NNN-<slug>.md`).
 
 ## 0.4.2
 

@@ -38,13 +38,13 @@ file a record. Two layouts work with no settings:
   three folders, and the extension shows each feature's progress on the feature folder.
 
   ```
-  docs/fire-oil/            ← 40   (share of the feature's tasks done)
-      README.md             optional index: lists the spec, decisions, theory pages and mockups
-      spec/fire-oil.md      the feature's spec, named after it; lists its tasks in build order
-      decisions/001-….md
-      tasks/001-….md
-      theory/01-….md        optional: background reading, in reading order
-      mockups/001-….html    optional: HTML pages; companion .md in spec/ or decisions/
+  docs/FireOil/                          ← 40   (share of the feature's tasks done)
+      README.md                          optional index: lists the spec, decisions, theory pages and mockups
+      spec/01_Fire_Oil.md                the feature's spec; lists its tasks in build order
+      decisions/FIRE-OD-1_Oil_Spreads_On_Water.md
+      tasks/FIRE-1_Oil_Pot.md
+      theory/01_Fluid_Spread.md          optional: background reading, in reading order
+      mockups/01_Fire_Oil_Visual.html    optional: HTML pages; companion .md in spec/ or decisions/
   ```
 
   Create `theory/` and `mockups/` with their first page, not up front.
@@ -54,30 +54,43 @@ file a record. Two layouts work with no settings:
 
 ## Rules for every record
 
-- **One record per file.** Name tasks and decisions `NNN-<slug>.md`: three digits, slug in
-  lower-case kebab case. With feature folders, number **across the whole project**, not per folder,
-  so "task 7" stays unambiguous and tasks can depend on other features' tasks. A spec is named for
-  what it covers (the feature's own spec after the feature) and needs no number.
+- **One record per file. Tasks and decisions start with their ID**, then a short title in
+  capitalised words joined by underscores:
+
+  | Kind | Name | Example |
+  |---|---|---|
+  | Task | `<PREFIX>-<n>_<Title>.md` | `FIRE-3_Oil_Pot.md`, `SAVE-V1_Container_Core.md` |
+  | Decision | `<PREFIX>-OD-<n>_<Title>.md` | `FIRE-OD-1_Oil_Spreads_On_Water.md` |
+  | Spec | `NN_<Title>.md`, numbered within the folder | `01_Fire_Oil.md`, `02_Build_Order.md` |
+  | Theory | `NN_<Title>.md`, in reading order | `01_Deterministic_Lockstep.md` |
+  | Mockup | the companion's name + `_Visual.html` | `01_Fire_Oil_Visual.html` |
+
+  `<PREFIX>` is a short upper-case code per feature (`FIRE`, `SAVE`; one project-wide code in a
+  flat layout). The prefix makes every ID unique **across the whole project**, so `FIRE-3` is
+  unambiguous and tasks can depend on other features' tasks. Number on from the highest ID the
+  feature has used; never reuse one. The ID is what other records and people quote, so keep it
+  short; the title part only helps the reader.
 - **Never rename a record**, not when its title changes and not when it closes. Links must keep
   working. A record is closed by its status, never deleted. If it must move to another folder, use
   the version control's move so history follows, and fix every link to it in the same change.
 - **Title line, then the status line:**
 
   ```markdown
-  # 007 — Save files are versioned per container
+  # SAVE-OD-7: Save files are versioned per container
 
   **Status:** open · **Date:** 2026-10-10
   ```
 
   The extension reads the **first word** after `**Status:**`, lower-cased. So the status is one
   word from the kind's list below. Only `superseded` takes trailing text: `**Status:** superseded
-  by 012` reads as `superseded`. `in progress` would read as `in`, and an unknown word shows no
+  by SAVE-OD-12` reads as `superseded`. `in progress` would read as `in`, and an unknown word shows no
   icon.
 - Other header fields go on the same line, separated by ` · ` (`**Decision:**`, `**Needs:**`, …).
 - **Change a status by editing that one word.** Say why in the body.
-- **Link records by relative path** with the number as the text: `[007](../decisions/007-save-versioning.md)`.
+- **Link records by relative path** with the ID as the text: `[SAVE-OD-7](../decisions/SAVE-OD-7_Versioned_Saves.md)`.
 - **Give records distinct file names.** Icons match by file *name*, so files named the same (say,
-  several `README.md`) in different states get no status icon. Numbered slugs avoid this.
+  several `README.md`) in different states get no status icon. ID prefixes avoid this for tasks and
+  decisions; specs in different features should not share a full name either.
 - **Only records in a record folder.** Any other `.md` file in `tasks/` (an index `README.md`, a
   board) counts toward the folder percentage as an unfinished task.
 
@@ -97,13 +110,13 @@ stops; it sets one only when the owner says so.
 | | `split` | Replaced by smaller tasks; the body links them | agent |
 | Decision | `open` | Argued, waiting for the owner | agent |
 | | `decided` | Agreed; holds until superseded | **owner** |
-| | `superseded` | `superseded by NNN` | **owner** |
+| | `superseded` | `superseded by <ID>` | **owner** |
 | | `dropped` | Not taken, nothing replaces it | **owner** |
 | Spec | `draft` | Being written | agent |
 | | `review` | Complete, waiting for a read | agent |
 | | `accepted` | Agreed; tasks may be cut from it | **owner** |
 | | `living` | Being built; kept current | agent |
-| | `superseded` | `superseded by NNN` | **owner** |
+| | `superseded` | `superseded by <spec file>` | **owner** |
 | | `explainer` | Background, not a plan | agent |
 | Reference | `research` · `assessment` · `explainer` | Kind of reference; a `theory/` page is always `explainer` | agent |
 
@@ -116,7 +129,7 @@ built, what was verified and how, what was not verified, what the person should 
 ## Decisions
 
 Write one whenever there were real alternatives and the reason for the pick would not be obvious
-from the code. Header: `**Status:** · **Date:**`, plus `**Supersedes:** [NNN](…)` when it replaces
+from the code. Header: `**Status:** · **Date:**`, plus `**Supersedes:** [<ID>](…)` when it replaces
 one. The title states the decision ("Saves are versioned per container"), not the question.
 
 Body, in this order, all required:
@@ -127,7 +140,7 @@ Body, in this order, all required:
 4. **Rejected** — every alternative seriously considered, with why it lost. Never empty.
 
 Once `decided`, the *Decision* section is frozen. To change it, write a new decision naming the old
-one under **Supersedes**, then set the old one to `superseded by NNN`. One choice per file.
+one under **Supersedes**, then set the old one to `superseded by <new ID>`. One choice per file.
 
 ## Specs
 
@@ -152,9 +165,9 @@ floating-point determinism, a hashing scheme) and explaining it inline would bur
 page teaches; it **decides nothing**, and where it and a spec differ, the spec wins: fix the theory
 page.
 
-- Name: `NN-<slug>.md`, numbered in **reading order** within the folder (`01-deterministic-lockstep.md`).
-  Prefix the slug with the feature (`mp-01-…`) if another feature's `theory/` could use the same
-  name, so file names stay distinct.
+- Name: `NN_<Title>.md`, numbered in **reading order** within the folder
+  (`01_Deterministic_Lockstep.md`). Every theory page is `explainer`, so two features' pages may
+  share a name without losing their icon.
 - Header: `**Status:** explainer · **Date:** · **Explains:**` links to the spec sections and
   decisions it supports, plus a line saying it is background only.
 - Body: open with **In one minute**, a plain-language summary with an analogy; then the detail,
@@ -167,8 +180,9 @@ HTML pages are for people. An agent reads the companion `.md`, never the page, s
 say in plain text everything the page shows.
 
 - **Every page goes in the feature's `mockups/`**, and has a companion `.md` record with the same
-  number and slug: `mockups/008-building-edges.html` ↔ `decisions/008-building-edges.md` (or in
-  `spec/` or `assessments/`). The companion carries the status; the page has none.
+  number and name; the page adds `_Visual`: `mockups/08_Building_Edges_Visual.html` ↔
+  `decisions/08_Building_Edges.md`, `mockups/01_Fire_Oil_Visual.html` ↔ `spec/01_Fire_Oil.md` (or
+  in `assessments/`). The companion carries the status; the page has none.
 - **A page covers one feature.** A page that spans several is split, one per feature.
 - **Change both in the same edit.** When a page changes, update its companion `.md` with it; link
   the page from the companion and from the feature's index.
@@ -178,8 +192,8 @@ say in plain text everything the page shows.
 ## Tasks
 
 A task is playable or checkable on its own and small enough to finish in a few sessions; past about
-ten checklist boxes, split it. Header: `**Status:** · **Decision:** [NNN](…) · **Needs:** NNN, NNN`
-(tasks that must be `done` first, or `nothing`).
+ten checklist boxes, split it. Header: `**Status:** · **Decision:** [<ID>](…) · **Needs:** FIRE-1, SAVE-V2`
+(task IDs that must be `done` first, or `nothing`). Title: `# FIRE-3: Oil pot`.
 
 Body, in this order:
 

@@ -72,18 +72,19 @@ The folder above a `tasks/` folder shows the percentage of its tasks that are do
 `dropped` and `split` tasks don't count). So a folder per feature gets its own progress badge:
 
 ```
-docs/fire-oil/            ← 40
-    spec/fire-oil.md
-    decisions/001-….md
-    tasks/001-….md
-    theory/01-….md        optional: background reading, status `explainer`
-    mockups/001-….html    optional: HTML pages for people, not records
+docs/FireOil/                          ← 40
+    spec/01_Fire_Oil.md
+    decisions/FIRE-OD-1_Oil_Spreads_On_Water.md
+    tasks/FIRE-1_Oil_Pot.md
+    theory/01_Fluid_Spread.md          optional: background reading, status `explainer`
+    mockups/01_Fire_Oil_Visual.html    optional: HTML pages for people, not records
 ```
 
 A `theory/` page explains a hard concept behind the spec and decides nothing (status `explainer`).
 `mockups/` holds a feature's HTML pages (interactive diagrams, visual explainers). They carry no
 status and get no icon; each has a companion `.md` with the same number and name in `spec/`,
-`decisions/` or `assessments/`, which holds the status and says in text what the page shows.
+`decisions/` or `assessments/` (`01_Fire_Oil.md` for `01_Fire_Oil_Visual.html`), which holds the
+status and says in text what the page shows.
 
 On first use, MD Status switches the file icon theme to **MD Status Icons** (with an Undo), or asks
 first if you had chosen another icon theme yourself.
