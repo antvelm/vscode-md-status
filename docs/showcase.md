@@ -64,7 +64,7 @@ as `material`).
 | <img src="showcase/icon-spec-superseded.svg" width="20"> | `superseded` | Replaced. | `document`, `gray-700` | <img src="showcase/swatch-5a5f66.svg" width="12" height="12"> `#5a5f66` / <img src="showcase/swatch-9ca3af.svg" width="12" height="12"> `#9ca3af` | `–` | — |
 | <img src="showcase/icon-spec-explainer.svg" width="20"> | `explainer` | Explains part of another spec. | `instructions`, `blue-gray-500` | — | — | — |
 
-### Reference — `**/assessments/*.md`
+### Reference — `**/assessments/*.md`, `**/theory/*.md`
 
 | Dark | Light |
 |---|---|

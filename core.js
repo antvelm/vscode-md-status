@@ -10,7 +10,10 @@ const PALETTE = require("./palette.json");
 const DEFAULT_PATTERN = "\\*\\*Status:\\*\\*\\s*([A-Za-z-]+)";
 const CLONE_PREFIX = "record-";
 
-/** Profiles used when the user sets none: the layout of tasks/, decisions/ and spec/ folders. */
+/**
+ * Profiles used when the user sets none: the layout of tasks/, decisions/, spec/, assessments/ and
+ * theory/ folders. mockups/ (HTML pages for people) holds no records.
+ */
 const DEFAULT_PROFILES = {
     task: {
         include: ["**/tasks/*.md"],
@@ -45,7 +48,7 @@ const DEFAULT_PROFILES = {
         },
     },
     reference: {
-        include: ["**/assessments/*.md"],
+        include: ["**/assessments/*.md", "**/theory/*.md"],
         statuses: {
             research:   { icon: "bibliography", iconColor: "green-500",     nameColor: "", glyph: "" },
             assessment: { icon: "lighthouse",   iconColor: "green-500",     nameColor: "", glyph: "" },

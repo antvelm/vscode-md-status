@@ -2,7 +2,7 @@
     "name": "md-status",
     "displayName": "MD Status",
     "description": "Shows the status written inside a Markdown file (tasks, decisions, specs, ADRs) as the file's icon, name colour and folder progress in the Explorer. File names never change.",
-    "version": "0.4.2",
+    "version": "0.4.3",
     "publisher": "manapotionstudios",
     "author": { "name": "Mana Potion Studios UG (haftungsbeschränkt)", "url": "https://github.com/antvelm" },
     "license": "MIT",
@@ -43,7 +43,7 @@
                 "mdStatus.profiles": {
                     "type": "object",
                     "default": {},
-                    "markdownDescription": "Kinds of record, in order: the first profile whose `include` globs match a file owns it. Each profile has `include` (globs relative to the workspace folder), an optional `statusPattern`, and `statuses` (word → look). Empty uses the built-in profiles: `task` (`**/tasks/*.md`), `decision` (`**/decisions/*.md`), `spec` (`**/spec/*.md`) and `reference` (`**/assessments/*.md`).",
+                    "markdownDescription": "Kinds of record, in order: the first profile whose `include` globs match a file owns it. Each profile has `include` (globs relative to the workspace folder), an optional `statusPattern`, and `statuses` (word → look). Empty uses the built-in profiles: `task` (`**/tasks/*.md`), `decision` (`**/decisions/*.md`), `spec` (`**/spec/*.md`) and `reference` (`**/assessments/*.md`, `**/theory/*.md`).",
                     "additionalProperties": {
                         "type": "object",
                         "properties": {

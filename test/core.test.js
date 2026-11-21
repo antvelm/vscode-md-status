@@ -45,6 +45,13 @@ test("profileFor: the first matching profile owns the file", () => {
     assert.strictEqual(core.profileFor("x/decisions/D.md", profiles).name, "decision");
 });
 
+test("profileFor: theory/ pages are reference records; mockups/ pages are not records", () => {
+    assert.strictEqual(core.profileFor("docs/MultiplayerV2/theory/01_Lockstep.md", profiles).name, "reference");
+    assert.strictEqual(core.profileFor("docs/assessments/A_2026-10.md", profiles).name, "reference");
+    assert.strictEqual(core.profileFor("docs/NavLibV2/mockups/08_Edges_Visual.html", profiles), undefined);
+    assert.strictEqual(core.profileFor("docs/NavLibV2/mockups/08_Edges.md", profiles), undefined);
+});
+
 test("readStatus: first word, lower-cased, ' by …' dropped", () => {
     const one = new RegExp(core.DEFAULT_PATTERN);
     assert.strictEqual(core.readStatus("# T\n\n**Status:** Active\n", one), "active");

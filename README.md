@@ -21,8 +21,8 @@ mode, click files to change their status. Every case, with dark and light pictur
    or run `code --install-extension manapotionstudios.md-status`. VSCodium, Cursor, Windsurf and
    other editors built on VS Code get it the same way from
    [Open VSX](https://open-vsx.org/extension/manapotionstudios/md-status).
-2. Write a `**Status:**` line in Markdown files under `tasks/`, `decisions/`, `spec/` or
-   `assessments/` folders (see [Quick start](#quick-start)).
+2. Write a `**Status:**` line in Markdown files under `tasks/`, `decisions/`, `spec/`,
+   `assessments/` or `theory/` folders (see [Quick start](#quick-start)).
 3. When it first finds such a file, MD Status switches the file icon theme to **MD Status Icons**
    (Material Icon Theme's icons plus the status icons), with an **Undo** button. If you had picked
    another icon theme yourself, it asks first instead.
@@ -58,15 +58,15 @@ Write the status as the first word after a bold `**Status:**` line:
 **Needs:** SAVE-V0
 ```
 
-Put the files in folders named `tasks/`, `decisions/` or `spec/` (anywhere in the workspace), and
-they are picked up with no settings at all:
+Put the files in folders named `tasks/`, `decisions/`, `spec/`, `assessments/` or `theory/`
+(anywhere in the workspace), and they are picked up with no settings at all:
 
 | Kind | Folder | Status words |
 |---|---|---|
 | Task | `**/tasks/*.md` | `planned` · `active` · `check` (built, waiting for a look) · `done` · `blocked` · `dropped` · `split` |
 | Decision | `**/decisions/*.md` | `open` · `decided` · `superseded` · `dropped` |
 | Spec | `**/spec/*.md` | `draft` · `review` · `accepted` · `living` (being built) · `superseded` · `explainer` |
-| Reference | `**/assessments/*.md` | `research` · `assessment` · `explainer` |
+| Reference | `**/assessments/*.md`, `**/theory/*.md` | `research` · `assessment` · `explainer` |
 
 The folder above a `tasks/` folder shows the percentage of its tasks that are done (`✓` at 100%;
 `dropped` and `split` tasks don't count). So a folder per feature gets its own progress badge:
@@ -76,7 +76,14 @@ docs/fire-oil/            ← 40
     spec/fire-oil.md
     decisions/001-….md
     tasks/001-….md
+    theory/01-….md        optional: background reading, status `explainer`
+    mockups/001-….html    optional: HTML pages for people, not records
 ```
+
+A `theory/` page explains a hard concept behind the spec and decides nothing (status `explainer`).
+`mockups/` holds a feature's HTML pages (interactive diagrams, visual explainers). They carry no
+status and get no icon; each has a companion `.md` with the same number and name in `spec/`,
+`decisions/` or `assessments/`, which holds the status and says in text what the page shows.
 
 On first use, MD Status switches the file icon theme to **MD Status Icons** (with an Undo), or asks
 first if you had chosen another icon theme yourself.

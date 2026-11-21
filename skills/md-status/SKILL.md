@@ -1,9 +1,9 @@
 ---
 name: md-status
-description: Write and update Markdown records — specs, decisions (ADRs) and tasks — in the layout the MD Status VS Code extension reads (spec/, decisions/, tasks/ folders with a **Status:** line). Use when opening a decision, writing a spec, cutting tasks, starting or finishing a task, ticking a checklist, or changing any record's status. A project's own records skill or rules file takes precedence over this one.
+description: Write and update Markdown records — specs, decisions (ADRs), tasks and theory pages — in the layout the MD Status VS Code extension reads (spec/, decisions/, tasks/, theory/ folders with a **Status:** line, HTML pages in mockups/). Use when opening a decision, writing a spec, cutting tasks, starting or finishing a task, ticking a checklist, writing a background explainer or an HTML mockup page, or changing any record's status. A project's own records skill or rules file takes precedence over this one.
 ---
 
-# Records: specs, decisions and tasks
+# Records: specs, decisions, tasks and theory
 
 A **record** is one Markdown file whose status is written inside it. The MD Status extension
 shows that status as the file's icon and name colour in VS Code's Explorer, and shows on the folder
@@ -22,6 +22,13 @@ words uses those, not the defaults below.
 | Decision | `decisions/` | One choice: what, why, and what it rules out |
 | Task | `tasks/` | One unit of work, with a checklist |
 | Reference | `assessments/` | Research and assessments; not plans |
+| Reference | `theory/` | Background lectures on the hard concepts behind a spec; decide nothing |
+
+One more folder holds no records:
+
+| Folder | Holds |
+|---|---|
+| `mockups/` | HTML pages for people (interactive diagrams, visual explainers). Each has a companion `.md` record that carries its status. |
 
 The folders can sit anywhere (`docs/decisions/`, `Saves/tasks/`); the folder *name* is what makes a
 file a record. Two layouts work with no settings:
@@ -32,10 +39,15 @@ file a record. Two layouts work with no settings:
 
   ```
   docs/fire-oil/            ← 40   (share of the feature's tasks done)
+      README.md             optional index: lists the spec, decisions, theory pages and mockups
       spec/fire-oil.md      the feature's spec, named after it; lists its tasks in build order
       decisions/001-….md
       tasks/001-….md
+      theory/01-….md        optional: background reading, in reading order
+      mockups/001-….html    optional: HTML pages; companion .md in spec/ or decisions/
   ```
+
+  Create `theory/` and `mockups/` with their first page, not up front.
 
   Project-wide decisions (process, tooling) go in a top-level `docs/decisions/`. A record belongs to
   the feature it changes most; other features link to it.
@@ -93,7 +105,7 @@ stops; it sets one only when the owner says so.
 | | `living` | Being built; kept current | agent |
 | | `superseded` | `superseded by NNN` | **owner** |
 | | `explainer` | Background, not a plan | agent |
-| Reference | `research` · `assessment` · `explainer` | Kind of reference | agent |
+| Reference | `research` · `assessment` · `explainer` | Kind of reference; a `theory/` page is always `explainer` | agent |
 
 `dropped` and `split` tasks do not count toward the folder percentage; `done` counts as done;
 everything else counts as not done.
@@ -133,6 +145,36 @@ the feature, grouped in playable phases, in build order, with why that order. It
 statuses or box counts: each task's status is on its own file, the extension shows it, and a copy
 would go stale. Adding a task is two edits: the task file, and its line in the spec.
 
+## Theory pages
+
+Write one when a spec or decision rests on a concept the reader may not know (lockstep networking,
+floating-point determinism, a hashing scheme) and explaining it inline would bury the spec. A theory
+page teaches; it **decides nothing**, and where it and a spec differ, the spec wins: fix the theory
+page.
+
+- Name: `NN-<slug>.md`, numbered in **reading order** within the folder (`01-deterministic-lockstep.md`).
+  Prefix the slug with the feature (`mp-01-…`) if another feature's `theory/` could use the same
+  name, so file names stay distinct.
+- Header: `**Status:** explainer · **Date:** · **Explains:**` links to the spec sections and
+  decisions it supports, plus a line saying it is background only.
+- Body: open with **In one minute**, a plain-language summary with an analogy; then the detail,
+  examples marked as illustrations, not measurements; then where the spec applies it.
+- List the pages, in reading order, in the feature's index or spec under **Theory**.
+
+## Mockups (HTML pages)
+
+HTML pages are for people. An agent reads the companion `.md`, never the page, so the `.md` must
+say in plain text everything the page shows.
+
+- **Every page goes in the feature's `mockups/`**, and has a companion `.md` record with the same
+  number and slug: `mockups/008-building-edges.html` ↔ `decisions/008-building-edges.md` (or in
+  `spec/` or `assessments/`). The companion carries the status; the page has none.
+- **A page covers one feature.** A page that spans several is split, one per feature.
+- **Change both in the same edit.** When a page changes, update its companion `.md` with it; link
+  the page from the companion and from the feature's index.
+- Only HTML (and its assets) in `mockups/`; never a record. Generated pages (a dashboard built by a
+  script) stay beside the script that builds them.
+
 ## Tasks
 
 A task is playable or checkable on its own and small enough to finish in a few sessions; past about
@@ -154,5 +196,5 @@ a new box.
 
 If the project has an index or check script for its records, run it and fix what it reports. If it
 does not, check by hand: every link resolves, every status word is in its kind's list, every
-task in `check` or `done` has all boxes ticked, and (with feature folders) the feature's spec links
-every task in its `tasks/`.
+task in `check` or `done` has all boxes ticked, (with feature folders) the feature's spec links
+every task in its `tasks/`, and every page in `mockups/` has its companion `.md`.

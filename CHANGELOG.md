@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.3
+
+- `theory/` folders are picked up with no settings: `**/theory/*.md` belongs to the built-in
+  `reference` profile (status `explainer`), for background pages that explain the concepts behind
+  a spec and decide nothing.
+- README and the agent skill describe `mockups/`: HTML pages for people, kept out of record
+  folders, each with a companion `.md` (same number and name) that carries the status.
+
 ## 0.4.2
 
 - Icon Mode descriptions in the Settings editor matched the wrong options (the first two were
