@@ -25,6 +25,8 @@ const DEFAULT_PROFILES = {
             blocked: { icon: "lock",     iconColor: "red-500",   nameColor: "mdStatus.blocked",    glyph: "✗" },
             dropped: { icon: "todo",     iconColor: "gray-700",  nameColor: "mdStatus.dropped",    glyph: "–", rollup: "skip" },
             split:   { icon: "diff",     iconColor: "gray-700",  nameColor: "mdStatus.dropped",    glyph: "→", rollup: "skip" },
+            // Planned scope nobody has committed to yet.
+            unconfirmed: { icon: "todo", iconColor: "gray-700",  nameColor: "mdStatus.dropped",    glyph: "◌", rollup: "skip" },
         },
     },
     decision: {
@@ -364,14 +366,14 @@ function rollupBadge({ done, counted }) {
 }
 
 /**
- * Automatic roll-up folders for a record: the folder above the record's own folder, e.g.
- * `docs/SavesV2/tasks/SAVE-V0.md` rolls up into `docs/SavesV2`. With globs, every ancestor folder
- * that matches one of them.
+ * Automatic roll-up folders for a record: the record's own folder and the folder above it, e.g.
+ * `docs/SavesV2/tasks/SAVE-V0.md` rolls up into `docs/SavesV2/tasks` and `docs/SavesV2`. With
+ * globs, every ancestor folder that matches one of them.
  */
 function rollupFolders(relPath, folderMatchers) {
     const parts = relPath.split("/");
     if (!folderMatchers || !folderMatchers.length) {
-        return parts.length >= 3 ? [parts.slice(0, -2).join("/")] : [];
+        return [1, 2].filter((n) => parts.length > n).map((n) => parts.slice(0, -n).join("/"));
     }
     const out = [];
     for (let i = 1; i < parts.length; i++) {

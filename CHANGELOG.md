@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.4
+
+- Folder percentages were too low where a task is `unconfirmed` (planned scope not committed to
+  yet): the word was unknown, so the task counted as unfinished. It is a built-in task status now,
+  not counted, like `dropped` and `split`.
+- The `tasks/` folder shows the percentage too, not only the folder above it. `rollup.folders` globs
+  still replace the automatic folders.
+
 ## 0.4.3
 
 - `theory/` folders are picked up with no settings: `**/theory/*.md` belongs to the built-in

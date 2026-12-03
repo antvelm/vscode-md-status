@@ -197,6 +197,7 @@ const DESCRIBE = {
         planned: "Not started.", active: "Being worked on.", check: "Built; waiting for a person's look. Never blocks.",
         done: "Finished; counts as done in the roll-up.", blocked: "Can't start or continue; **Open:** says why.",
         dropped: "Won't be done; not counted in the roll-up.", split: "Points to other tasks; not counted.",
+        unconfirmed: "Scope not committed to yet; not counted.",
     },
     decision: { open: "Asked or to be asked.", decided: "Answered; the spec is updated.", superseded: "Replaced by a later decision.", dropped: "No longer relevant." },
     spec: {
@@ -237,10 +238,10 @@ function htmlData() {
     };
     folder(0, "AIV2", true);
     file(1, "README.md", "spec", "living");
-    folder(1, "tasks", true);
-    file(2, "AI-A0_Harness.md", "task", "done", { rollupInto: 0 });
-    file(2, "AI-A1_Slice.md", "task", "done", { rollupInto: 0 });
-    file(2, "AI-A3a_Runtime.md", "task", "done", { rollupInto: 0 });
+    const aiTasks = folder(1, "tasks", true);
+    file(2, "AI-A0_Harness.md", "task", "done", { rollupInto: [0, aiTasks] });
+    file(2, "AI-A1_Slice.md", "task", "done", { rollupInto: [0, aiTasks] });
+    file(2, "AI-A3a_Runtime.md", "task", "done", { rollupInto: [0, aiTasks] });
     const saves = folder(0, "SavesV2", true);
     folder(1, "decisions", true);
     file(2, "SAVE-OD-1_Compression.md", "decision", "open");
@@ -249,10 +250,10 @@ function htmlData() {
     folder(1, "spec", true);
     file(2, "01_Saves_v2.md", "spec", "living");
     file(2, "02_Build_Order.md", "spec", "review");
-    folder(1, "tasks", true);
+    const saveTasks = folder(1, "tasks", true);
     for (const [i, [name, status]] of [["Decisions", "done"], ["Container", "done"], ["Pieces", "check"], ["Saving", "active"],
         ["Session", "planned"], ["Relations", "blocked"], ["Importer", "dropped"]].entries()) {
-        file(2, `SAVE-V${i}_${name}.md`, "task", status, { rollupInto: saves });
+        file(2, `SAVE-V${i}_${name}.md`, "task", status, { rollupInto: [saves, saveTasks] });
     }
     file(1, "README.md", "spec", "review");
     folder(0, "assessments", true);
@@ -368,7 +369,7 @@ as \`material\`).
         { depth: 2, name: "SAVE-OD-2_One_File.md", profile: "decision", status: "decided", dir: "d" },
         { depth: 1, name: "spec", folder: true, open: true },
         { depth: 2, name: "01_Saves_v2.md", profile: "spec", status: "living", dir: "s" },
-        { depth: 1, name: "tasks", folder: true, open: true },
+        { depth: 1, name: "tasks", folder: true, open: true, rollup: { done: 2, counted: 5 } },
         { depth: 2, name: "SAVE-V0_Decisions.md", profile: "task", status: "done", dir: "t" },
         { depth: 2, name: "SAVE-V1_Container.md", profile: "task", status: "done", dir: "t" },
         { depth: 2, name: "SAVE-V2_Pieces.md", profile: "task", status: "check", dir: "t" },
@@ -434,8 +435,8 @@ ${pair(`preset-${preset}`, `${preset} colour preset`)}
     md += `
 ## 3. Folder roll-up
 
-The folder above a \`tasks/\` folder shows the share of its tasks that are done: \`0\`…\`99\`,
-then \`✓\` with a green name at 100%. \`dropped\` and \`split\` tasks are not counted.
+A \`tasks/\` folder and the folder above it show the share of their tasks that are done: \`0\`…\`99\`,
+then \`✓\` with a green name at 100%. \`dropped\`, \`split\` and \`unconfirmed\` tasks are not counted.
 
 `;
     const rollupRows = [

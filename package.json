@@ -2,7 +2,7 @@
     "name": "md-status",
     "displayName": "MD Status",
     "description": "Shows the status written inside a Markdown file (tasks, decisions, specs, ADRs) as the file's icon, name colour and folder progress in the Explorer. File names never change.",
-    "version": "0.4.3",
+    "version": "0.4.4",
     "publisher": "manapotionstudios",
     "author": { "name": "Mana Potion Studios UG (haftungsbeschränkt)", "url": "https://github.com/antvelm" },
     "license": "MIT",
@@ -114,7 +114,7 @@
                 "mdStatus.rollup": {
                     "type": "object",
                     "default": {},
-                    "markdownDescription": "Folder progress badges: the percentage of records that are done, `✓` at 100%. `enabled` (default true), `profiles` (whose records count; default `[\"task\"]`), `folders` (globs of folders that get a badge; empty means the folder above each record's folder, e.g. `SavesV2` for `SavesV2/tasks/*.md`), `nameColor` (folder name colour at 100%; default `mdStatus.completed`).",
+                    "markdownDescription": "Folder progress badges: the percentage of records that are done, `✓` at 100%. `enabled` (default true), `profiles` (whose records count; default `[\"task\"]`), `folders` (globs of folders that get a badge; empty means each record's folder and the one above it, e.g. `SavesV2/tasks` and `SavesV2` for `SavesV2/tasks/*.md`), `nameColor` (folder name colour at 100%; default `mdStatus.completed`).",
                     "properties": {
                         "enabled": { "type": "boolean" },
                         "profiles": { "type": "array", "items": { "type": "string" } },

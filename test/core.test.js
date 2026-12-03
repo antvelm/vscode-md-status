@@ -123,14 +123,20 @@ test("rollup: done and skip, only counted profiles, per folder", () => {
         rec("d/SavesV2/tasks/B.md", "task", "active"),
         rec("d/SavesV2/tasks/C.md", "task", "dropped"),
         rec("d/SavesV2/tasks/D.md", "task", "typo"),
+        rec("d/SavesV2/tasks/F.md", "task", "unconfirmed"),
+        rec("d/SavesV2/tasks/G.md", "task", "split"),
+        rec("d/LinuxV2/tasks/H.md", "task", "unconfirmed"),
         rec("d/SavesV2/decisions/X.md", "decision", "decided"),
         rec("d/AIV2/tasks/E.md", "task", "done"),
     ];
     const foldersOf = (r) => core.rollupFolders(r.rel, []);
     const counts = core.rollup(records, byName, { profiles: ["task"] }, foldersOf);
     assert.deepStrictEqual(counts.get("d/SavesV2"), { done: 1, counted: 3 });
+    assert.deepStrictEqual(counts.get("d/SavesV2/tasks"), { done: 1, counted: 3 });
     assert.deepStrictEqual(counts.get("d/AIV2"), { done: 1, counted: 1 });
-    assert.strictEqual(counts.size, 2);
+    assert.deepStrictEqual(counts.get("d/AIV2/tasks"), { done: 1, counted: 1 });
+    // d/LinuxV2 has only an unconfirmed task: nothing counts, so no badge.
+    assert.strictEqual(counts.size, 4);
 });
 
 test("rollupBadge: 0…99, ✓ at 100%, none when nothing counts", () => {
@@ -141,9 +147,10 @@ test("rollupBadge: 0…99, ✓ at 100%, none when nothing counts", () => {
     assert.strictEqual(core.rollupBadge({ done: 0, counted: 0 }), undefined);
 });
 
-test("rollupFolders: automatic is the folder above; globs match ancestors", () => {
-    assert.deepStrictEqual(core.rollupFolders("docs/SavesV2/tasks/A.md", []), ["docs/SavesV2"]);
-    assert.deepStrictEqual(core.rollupFolders("tasks/A.md", []), []);
+test("rollupFolders: automatic is the record's own folder and the one above; globs match ancestors", () => {
+    assert.deepStrictEqual(core.rollupFolders("docs/SavesV2/tasks/A.md", []), ["docs/SavesV2/tasks", "docs/SavesV2"]);
+    assert.deepStrictEqual(core.rollupFolders("tasks/A.md", []), ["tasks"]);
+    assert.deepStrictEqual(core.rollupFolders("A.md", []), []);
     assert.deepStrictEqual(core.rollupFolders("docs/SavesV2/tasks/A.md", [core.globToRegExp("docs/*"), core.globToRegExp("docs")]),
         ["docs", "docs/SavesV2"]);
 });

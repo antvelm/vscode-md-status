@@ -108,6 +108,7 @@ stops; it sets one only when the owner says so.
 | | `blocked` | Cannot proceed; the body says on what | agent |
 | | `dropped` | Will not be done; the body says why | **owner** |
 | | `split` | Replaced by smaller tasks; the body links them | agent |
+| | `unconfirmed` | Planned scope not committed to yet; set `planned` once confirmed | agent |
 | Decision | `open` | Argued, waiting for the owner | agent |
 | | `decided` | Agreed; holds until superseded | **owner** |
 | | `superseded` | `superseded by <ID>` | **owner** |
@@ -120,7 +121,7 @@ stops; it sets one only when the owner says so.
 | | `explainer` | Background, not a plan | agent |
 | Reference | `research` · `assessment` · `explainer` | Kind of reference; a `theory/` page is always `explainer` | agent |
 
-`dropped` and `split` tasks do not count toward the folder percentage; `done` counts as done;
+`dropped`, `split` and `unconfirmed` tasks do not count toward the folder percentage; `done` counts as done;
 everything else counts as not done.
 
 **An agent that finishes a task sets `check`, never `done`,** and adds a dated note: what was

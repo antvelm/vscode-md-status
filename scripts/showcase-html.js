@@ -174,15 +174,17 @@ function sharedNames() {
   return new Set(Object.keys(seen).filter((n) => seen[n].size > 1));
 }
 
-/** Done and counted tasks under each folder row (the folder above the tasks/ folder). */
+/** Done and counted tasks under each folder row (the tasks/ folder and the one above it). */
 function rollups() {
   const out = {};
   state.tree.forEach((r) => {
     if (r.profile !== "task" || r.rollupInto == null) return;
     const l = look(r) || {};
     if (l.rollup === "skip") return;
-    const c = out[r.rollupInto] = out[r.rollupInto] || { done: 0, counted: 0 };
-    c.counted++; if (l.rollup === "done") c.done++;
+    for (const id of r.rollupInto) {
+      const c = out[id] = out[id] || { done: 0, counted: 0 };
+      c.counted++; if (l.rollup === "done") c.done++;
+    }
   });
   return out;
 }

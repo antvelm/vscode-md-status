@@ -63,13 +63,14 @@ Put the files in folders named `tasks/`, `decisions/`, `spec/`, `assessments/` o
 
 | Kind | Folder | Status words |
 |---|---|---|
-| Task | `**/tasks/*.md` | `planned` · `active` · `check` (built, waiting for a look) · `done` · `blocked` · `dropped` · `split` |
+| Task | `**/tasks/*.md` | `planned` · `active` · `check` (built, waiting for a look) · `done` · `blocked` · `dropped` · `split` · `unconfirmed` (scope not committed to yet) |
 | Decision | `**/decisions/*.md` | `open` · `decided` · `superseded` · `dropped` |
 | Spec | `**/spec/*.md` | `draft` · `review` · `accepted` · `living` (being built) · `superseded` · `explainer` |
 | Reference | `**/assessments/*.md`, `**/theory/*.md` | `research` · `assessment` · `explainer` |
 
-The folder above a `tasks/` folder shows the percentage of its tasks that are done (`✓` at 100%;
-`dropped` and `split` tasks don't count). So a folder per feature gets its own progress badge:
+A `tasks/` folder and the folder above it show the percentage of their tasks that are done (`✓` at
+100%; `dropped`, `split` and `unconfirmed` tasks don't count). So a folder per feature gets its own
+progress badge:
 
 ```
 docs/FireOil/                          ← 40
@@ -130,7 +131,7 @@ precedence over it. It is not part of the `.vsix`.
 | `mdStatus.iconMode` | `auto` | `auto`, `bundled`, `material`, `badge` or `off` (see above). |
 | `mdStatus.colorPreset` | `git` | Name colours: `git` (git's Explorer colours), `classic` (MD Status's own), `soft` (classic, lower contrast), `theme` (the colour theme's chart colours), `quiet` (only what needs attention), `monochrome` (shades of grey, icons included; with Material Icon Theme also set `material-icon-theme.saturation` to 0), `dark` (deeper, muted colours), `none`. |
 | `mdStatus.colors` | `{}` | Per-slot overrides on top of the preset: slot (`planned`, `inProgress`, `check`, `completed`, `blocked`, `living`, `dropped`, `proposed`) → theme colour id, or `""` for none. |
-| `mdStatus.rollup` | on, tasks | `enabled`, `profiles` (whose records count; `["task"]`), `folders` (globs of folders that get a badge; empty: the folder above each record's folder), `nameColor` (folder name at 100%). |
+| `mdStatus.rollup` | on, tasks | `enabled`, `profiles` (whose records count; `["task"]`), `folders` (globs of folders that get a badge; empty: each record's folder and the one above it), `nameColor` (folder name at 100%). |
 
 A look (one entry of `statuses`) has `icon` (a Material Icon Theme icon name), `iconColor` (a
 Material palette name such as `amber-500`, or hex), `nameColor` (a theme colour id), `badge`

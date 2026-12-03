@@ -35,6 +35,7 @@ as `material`).
 | <img src="showcase/icon-task-blocked.svg" width="20"> | `blocked` | Can't start or continue; **Open:** says why. | `lock`, `red-500` | <img src="showcase/swatch-f0605d.svg" width="12" height="12"> `#f0605d` / <img src="showcase/swatch-b91c1c.svg" width="12" height="12"> `#b91c1c` | `✗` | counted |
 | <img src="showcase/icon-task-dropped.svg" width="20"> | `dropped` | Won't be done; not counted in the roll-up. | `todo`, `gray-700` | <img src="showcase/swatch-5a5f66.svg" width="12" height="12"> `#5a5f66` / <img src="showcase/swatch-9ca3af.svg" width="12" height="12"> `#9ca3af` | `–` | not counted |
 | <img src="showcase/icon-task-split.svg" width="20"> | `split` | Points to other tasks; not counted. | `diff`, `gray-700` | <img src="showcase/swatch-5a5f66.svg" width="12" height="12"> `#5a5f66` / <img src="showcase/swatch-9ca3af.svg" width="12" height="12"> `#9ca3af` | `→` | not counted |
+| <img src="showcase/icon-task-unconfirmed.svg" width="20"> | `unconfirmed` | Scope not committed to yet; not counted. | `todo`, `gray-700` | <img src="showcase/swatch-5a5f66.svg" width="12" height="12"> `#5a5f66` / <img src="showcase/swatch-9ca3af.svg" width="12" height="12"> `#9ca3af` | `◌` | not counted |
 
 ### Decision — `**/decisions/*.md`
 
@@ -170,8 +171,8 @@ Icon Theme, set `material-icon-theme.saturation` to 0. `mdStatus.colors` overrid
 
 ## 3. Folder roll-up
 
-The folder above a `tasks/` folder shows the share of its tasks that are done: `0`…`99`,
-then `✓` with a green name at 100%. `dropped` and `split` tasks are not counted.
+A `tasks/` folder and the folder above it show the share of their tasks that are done: `0`…`99`,
+then `✓` with a green name at 100%. `dropped`, `split` and `unconfirmed` tasks are not counted.
 
 | Dark | Light |
 |---|---|
